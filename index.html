@@ -1,362 +1,719 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
-
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ensar (DarkB0w) | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=VT323&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0f11">
+  <meta name="description" content="Ensar Karayay — Dijital Oyun Tasarımcısı. Oyun projeleri, 3D modelleme, rig süreçleri ve 2D çizim portfolyosu.">
+  <meta property="og:title" content="Ensar Karayay — Dijital Oyun Tasarımcısı">
+  <meta property="og:description" content="Oyun Tasarımı · 3D Modelleme · 2D Çizim — Portfolyo 2023–2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://darkb0w.com/images/games/kizma-menu.jpg">
+  <title>Ensar Karayay — Dijital Oyun Tasarımcısı</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <!-- Reference Starfield Background -->
-    <canvas id="starfield"></canvas>
+  <a class="skip" href="#main">İçeriğe geç / Skip to content</a>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" href="#home" aria-label="Ensar DarkB0w">
-                <span class="brand-mark">DBW</span>
-                <span class="brand-copy">
-                    <strong>Ensar (DarkB0w)</strong>
-                    <small data-i18n="brand.subtitle">Bağımsız Geliştirici & 3B/2B Modelleyici</small>
-                </span>
-            </a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Ensar Karayay — Ana sayfa">
+        <img class="brand-logo" src="images/logo.png" alt="Ensar Karayay logosu" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">ENSAR KARAYAY</span>
+          <span class="brand-sub" data-tr="DİJİTAL OYUN TASARIMCISI" data-en="DIGITAL GAME DESIGNER">DİJİTAL OYUN TASARIMCISI</span>
+        </span>
+      </a>
 
-            <nav class="nav-links" aria-label="Ana navigasyon">
-                <a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a>
-                <a href="#models" class="nav-link" data-i18n="nav.models">Modellerim</a>
-                <a href="#projects" class="nav-link" data-i18n="nav.projects">Projelerim</a>
-                <a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a>
-            </nav>
+      <nav class="nav-links" id="nav-links" aria-label="Ana menü">
+        <a href="#games" data-tr="Oyun Projeleri" data-en="Games">Oyun Projeleri</a>
+        <a href="#models" data-tr="3D Varlıklar" data-en="3D Assets">3D Varlıklar</a>
+        <a href="#art2d" data-tr="2D Çizimler" data-en="2D Art">2D Çizimler</a>
+        <a href="#audio" data-tr="Ses" data-en="Audio">Ses</a>
+        <a href="#about" data-tr="Hakkında &amp; İletişim" data-en="About &amp; Contact">Hakkında &amp; İletişim</a>
+      </nav>
 
-            <div class="header-actions">
-                <button id="lang-toggle" class="chip-button" type="button" aria-label="Dil değiştir">EN</button>
-                <button id="theme-toggle" class="icon-button" type="button" aria-label="Tema değiştir"></button>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section id="home" class="section hero-section">
-            <div class="container hero-grid">
-                <div class="panel hero-copy reveal-up">
-                    <p class="eyebrow subtitle" data-i18n="hero.kicker">PORTFOLYO / SEÇİLİ ÇALIŞMALAR</p>
-                    <h1 class="title" data-i18n="hero.title">Ensar (DarkB0w) - <span class="highlight">3B/2B
-                            Modelleyici</span></h1>
-                    <p class="lead tagline" data-i18n="hero.copy">
-                        Merhaba! Ben Ensar, modelleme ve yazılım tutkunu bir geliştiriciyim. Hem 3B hem 2B alanda
-                        çalışmayı, kod yazmayı ve yeni projeler geliştirmeyi seviyorum.
-                    </p>
-
-                    <div class="button-row action-fade">
-                        <a class="button primary" href="#projects" data-i18n="hero.primary">Projeleri İncele</a>
-                        <a class="button secondary" href="#contact" data-i18n="hero.secondary">İletişime Geç</a>
-                    </div>
-                </div>
-
-                <aside class="panel status-panel reveal-up">
-                    <div class="status-card">
-                        <span data-i18n="status.focusLabel">Odak</span>
-                        <strong data-i18n="status.focusValue">Yazılım + 3B</strong>
-                    </div>
-                    <div class="status-card">
-                        <span data-i18n="status.codeLabel">Kod</span>
-                        <strong data-i18n="status.codeValue">C#, C++, Blueprint</strong>
-                    </div>
-                    <div class="status-card">
-                        <span data-i18n="status.engineLabel">Motorlar</span>
-                        <strong data-i18n="status.engineValue">Unreal, Unity</strong>
-                    </div>
-                    <div class="status-card">
-                        <span data-i18n="status.toolsLabel">Araçlar</span>
-                        <strong data-i18n="status.toolsValue">Blender, Substance</strong>
-                    </div>
-                </aside>
-            </div>
-        </section>
-
-        <section id="about" class="section content-section">
-            <div class="container section-head">
-                <p class="eyebrow" data-i18n="about.kicker">01 / HAKKIMDA</p>
-                <h2 data-i18n="about.title">Hakkımda</h2>
-            </div>
-
-            <div class="container">
-                <article class="panel text-panel">
-                    <p data-i18n="about.copy">
-                        Kod yazmanın mantıksal düzeniyle, 3B modellemenin sınırsız yaratıcılığını bir araya getirmek
-                        benim için en büyük tutku. Her iki disiplinde de sürekli yeni şeyler öğrenmekten, teknik
-                        becerilerimi sanatla birleştirerek yaşayan dünyalar ve projeler tasarlamaktan büyük keyif
-                        alıyorum.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <section id="models" class="section content-section">
-            <div class="container section-head">
-                <p class="eyebrow" data-i18n="models.kicker">02 / MODELLER</p>
-                <h2 data-i18n="models.title">Modellerim</h2>
-                <p class="section-subtitle" data-i18n="models.subtitle">3B çalışmalarımı mekanik bir panel düzeniyle
-                    sergiliyorum.</p>
-            </div>
-
-            <div class="container card-grid models-grid reveal-up">
-                <article class="panel media-card">
-                    <div class="media-frame">
-                        <img src="images/Model1.png" alt="Savaş Baltası">
-                    </div>
-                    <div class="media-copy">
-                        <span class="media-index">01</span>
-                        <h3 data-i18n="models.item1">Savaş Baltası</h3>
-                        <p data-i18n="models.tag">3B Model</p>
-                    </div>
-                </article>
-
-                <article class="panel media-card">
-                    <div class="media-frame">
-                        <img src="images/Model2.png" alt="Fötr Şapka">
-                    </div>
-                    <div class="media-copy">
-                        <span class="media-index">02</span>
-                        <h3 data-i18n="models.item2">Fötr Şapka</h3>
-                        <p data-i18n="models.tag">3B Model</p>
-                    </div>
-                </article>
-
-                <article class="panel media-card">
-                    <div class="media-frame">
-                        <img src="images/Model3.png" alt="Çekiç">
-                    </div>
-                    <div class="media-copy">
-                        <span class="media-index">03</span>
-                        <h3 data-i18n="models.item3">Çekiç</h3>
-                        <p data-i18n="models.tag">3B Model</p>
-                    </div>
-                </article>
-            </div>
-
-            <div class="container models-show-more">
-                <button class="button primary" id="show-more-models-btn" data-i18n="models.showMore">Daha Fazla</button>
-            </div>
-        </section>
-
-        <section id="projects" class="section content-section">
-            <div class="container section-head">
-                <p class="eyebrow" data-i18n="projects.kicker">03 / PROJELER</p>
-                <h2 data-i18n="projects.title">Projelerim</h2>
-                <p class="section-subtitle" data-i18n="projects.subtitle">Basaban, ekiple geliştirdiğim 3B bir puzzle
-                    oyunu.</p>
-            </div>
-
-            <div class="container reveal-up">
-                <article class="panel project-card">
-                    <div class="project-visual media-frame project-frame">
-                        <img src="images/basaban-logo.png" alt="Basaban logo">
-                    </div>
-
-                    <div class="project-copy">
-                        <span class="project-tag" data-i18n="projects.featured">Öne Çıkan Proje</span>
-                        <h3>Basaban</h3>
-                        <p data-i18n="projects.description">
-                            Ekibimle geliştirdiğim 3B bir puzzle oyunu. Android için yayınlandı ve yapboz hissini sade
-                            ama karakterli bir sunumla taşıyor.
-                        </p>
-
-                        <div class="tag-row">
-                            <span class="tag" data-i18n="projects.platform">Platform: Android</span>
-                            <span class="tag" data-i18n="projects.genre">Tür: 3B Puzzle</span>
-                        </div>
-
-                        <a href="https://play.google.com/store/apps/details?id=com.Order66Studios.Basaban&hl=tr"
-                            target="_blank" rel="noreferrer" class="button primary" data-i18n="projects.button">Play
-                            Store'da Gör</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="contact" class="section content-section">
-            <div class="container section-head">
-                <p class="eyebrow" data-i18n="contact.kicker">04 / İLETİŞİM</p>
-                <h2 data-i18n="contact.title">İletişim</h2>
-                <p class="section-subtitle" data-i18n="contact.subtitle">Sormak, görüşmek ya da birlikte üretmek için
-                    ulaşabilirsin.</p>
-            </div>
-
-            <div class="container social-links-row reveal-up">
-                <a class="social-circle" href="mailto:ensarkarayay0758@gmail.com" aria-label="E-posta" title="E-posta">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                </a>
-
-                <a class="social-circle" href="https://www.linkedin.com/in/ensar-karayay-73a8a62a5/" target="_blank"
-                    rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                </a>
-
-                <a class="social-circle" href="https://www.instagram.com/ensarkryy_/" target="_blank" rel="noreferrer"
-                    aria-label="Instagram" title="Instagram">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                </a>
-
-                <a class="social-circle" href="https://github.com/DarkB0w" target="_blank" rel="noreferrer"
-                    aria-label="GitHub" title="GitHub">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path
-                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                        </path>
-                    </svg>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <!-- All Models Modal -->
-    <div class="all-models-modal" id="all-models-modal" aria-hidden="true">
-        <div class="all-models-modal-content">
-            <div class="all-models-modal-header">
-                <h2 data-i18n="models.allModels">Tüm Modellerim</h2>
-                <button class="all-models-modal-close" id="close-all-models-btn" aria-label="Kapat">&times;</button>
-            </div>
-            <div class="all-models-modal-body">
-                <div class="card-grid models-grid">
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model1.png" alt="Savaş Baltası"></div>
-                        <div class="media-copy"><span class="media-index">01</span>
-                            <h3 data-i18n="models.item1">Savaş Baltası</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model2.png" alt="Fötr Şapka"></div>
-                        <div class="media-copy"><span class="media-index">02</span>
-                            <h3 data-i18n="models.item2">Fötr Şapka</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model3.png" alt="Çekiç"></div>
-                        <div class="media-copy"><span class="media-index">03</span>
-                            <h3 data-i18n="models.item3">Çekiç</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model4.png" alt="Shuriken"></div>
-                        <div class="media-copy"><span class="media-index">04</span>
-                            <h3 data-i18n="models.item4">Shuriken</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model5.png" alt="Konserve Adam"></div>
-                        <div class="media-copy"><span class="media-index">05</span>
-                            <h3 data-i18n="models.item5">Konserve Adam (Riglenmiş)</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model6.png" alt="Ağaç"></div>
-                        <div class="media-copy"><span class="media-index">06</span>
-                            <h3 data-i18n="models.item6">Ağaç</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model7.png" alt="Asker Bereti"></div>
-                        <div class="media-copy"><span class="media-index">07</span>
-                            <h3 data-i18n="models.item7">Asker Bereti</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model8.png" alt="Çalı"></div>
-                        <div class="media-copy"><span class="media-index">08</span>
-                            <h3 data-i18n="models.item8">Çalı</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model9.png" alt="Mekanik Kasa"></div>
-                        <div class="media-copy"><span class="media-index">09</span>
-                            <h3 data-i18n="models.item9">Mekanik Kasa</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model10.png" alt="Gözetleme Kulesi"></div>
-                        <div class="media-copy"><span class="media-index">10</span>
-                            <h3 data-i18n="models.item10">Gözetleme Kulesi</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model11.png" alt="Star Wars Çipleri"></div>
-                        <div class="media-copy"><span class="media-index">11</span>
-                            <h3 data-i18n="models.item11">Star Wars Çipleri</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model12.png" alt="Havan ve Tokmak"></div>
-                        <div class="media-copy"><span class="media-index">12</span>
-                            <h3 data-i18n="models.item12">Havan ve Tokmak</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model13.png" alt="Chibi Sett"></div>
-                        <div class="media-copy"><span class="media-index">13</span>
-                            <h3 data-i18n="models.item13">Chibi Sett</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model14.png" alt="Modüler Tapınak"></div>
-                        <div class="media-copy"><span class="media-index">14</span>
-                            <h3 data-i18n="models.item14">Modüler Tapınak</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                    <article class="panel media-card">
-                        <div class="media-frame"><img src="images/Model15.png" alt="Kazan"></div>
-                        <div class="media-copy"><span class="media-index">15</span>
-                            <h3 data-i18n="models.item15">Kazan</h3>
-                            <p data-i18n="models.tag">3B Model</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
+      <div class="header-actions">
+        <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
+      </div>
     </div>
+  </header>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <p>&copy; 2026 Ensar (DarkB0w). <span data-i18n="footer.copy">Tüm hakları saklıdır.</span></p>
+  <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-top-meta">
+          <span data-tr="PORTFOLYO // 2023 — 2026" data-en="PORTFOLIO // 2023 — 2026">PORTFOLYO // 2023 — 2026</span>
+          <span data-tr="İSTANBUL · OYUN TASARIMI · 3D · 2D" data-en="ISTANBUL · GAME DESIGN · 3D · 2D">İSTANBUL · OYUN TASARIMI · 3D · 2D</span>
         </div>
-    </footer>
 
-    <script src="particles.js"></script>
-    <script src="script.js"></script>
+        <div class="hero-main">
+          <div>
+            <p class="hero-role" data-tr="DİJİTAL OYUN TASARIMCISI" data-en="DIGITAL GAME DESIGNER">DİJİTAL OYUN TASARIMCISI</p>
+            <h1 class="hero-title">Ensar<br>Karayay<span class="accent">.</span></h1>
+            <p class="hero-bio" data-tr="Bir fikri ilk çiziminden oynanabilir haline kadar tek parça olarak kuruyorum. Oyun mekaniği, 3B modelleme, 2B sanat ve sesle; oyuncunun içinde vakit geçirmek isteyeceği özgün dünyalar tasarlıyorum." data-en="I build games as complete worlds — from the first sketch to the final playable build. Combining gameplay systems, 3D modeling, 2D art and audio to craft worlds players want to stay in.">Bir fikri ilk çiziminden oynanabilir haline kadar tek parça olarak kuruyorum. Oyun mekaniği, 3B modelleme, 2B sanat ve sesle; oyuncunun içinde vakit geçirmek isteyeceği özgün dünyalar tasarlıyorum.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#games" data-tr="Oyun Projeleri ↘" data-en="Explore Games ↘">Oyun Projeleri ↘</a>
+              <a class="btn btn-ghost" href="#models" data-tr="3D &amp; 2D Çalışmalar ↓" data-en="3D &amp; 2D Works ↓">3D &amp; 2D Çalışmalar ↓</a>
+            </div>
+          </div>
+
+          <aside class="hero-emblem-card" aria-label="Ensar Karayay kişisel amblemi">
+            <img class="hero-emblem-svg" src="images/logo.png" alt="Ensar Karayay Kişisel Amblem" width="148" height="148">
+            <span class="emblem-caption" data-tr="ENSAR KARAYAY · PORTFOLYO" data-en="ENSAR KARAYAY · PORTFOLIO">ENSAR KARAYAY · PORTFOLYO</span>
+          </aside>
+        </div>
+
+        <!-- 6-Tool Pipeline Strip -->
+        <div class="tool-strip" aria-label="Kullanılan araçlar">
+          <div class="tool-item">
+            <strong>Unity</strong>
+            <span data-tr="Oyun" data-en="Games">Oyun</span>
+          </div>
+          <div class="tool-item">
+            <strong>Unreal</strong>
+            <span data-tr="Prototip" data-en="Prototyping">Prototip</span>
+          </div>
+          <div class="tool-item">
+            <strong>Blender</strong>
+            <span data-tr="Model, rig" data-en="Modeling, rig">Model, rig</span>
+          </div>
+          <div class="tool-item">
+            <strong>Substance</strong>
+            <span data-tr="Doku" data-en="Texturing">Doku</span>
+          </div>
+          <div class="tool-item">
+            <strong>Krita</strong>
+            <span data-tr="2D çizim" data-en="2D art">2D çizim</span>
+          </div>
+          <div class="tool-item">
+            <strong>Ableton</strong>
+            <span data-tr="Ses" data-en="Audio">Ses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 / GAMES ==================== -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-tr="01 · Oyun Projeleri" data-en="01 · Game Projects">01 · Oyun Projeleri</p>
+            <h2 class="section-title" data-tr="Oynanabilir Dünyalar." data-en="Playable Worlds.">Oynanabilir Dünyalar.</h2>
+          </div>
+          <p class="section-desc" data-tr="Oyun döngüsü, ekonomi tasarımı, 3B seviye inşası ve yayınlanmış mobil projeler." data-en="Game loops, economy design, 3D level craft and published mobile titles.">Oyun döngüsü, ekonomi tasarımı, 3B seviye inşası ve yayınlanmış mobil projeler.</p>
+        </div>
+
+        <div class="game-list">
+          <!-- 01: Bereket Tarlası -->
+          <article class="game-row">
+            <div class="game-visual" data-dossier="bereket-tarlasi" role="button" tabindex="0" aria-label="Bereket Tarlası proje dosyasını aç">
+              <img src="images/games/bereket-gameplay.jpg" alt="Bereket Tarlası — Oyun içi ekran görüntüsü" loading="lazy">
+              <span class="game-badge" data-tr="2026 · SOLO PROJE" data-en="2026 · SOLO PROJECT">2026 · SOLO PROJE</span>
+            </div>
+            <div class="game-info">
+              <div class="game-kicker">
+                <strong>01</strong>
+                <span data-tr="BAŞTAN SONA TEK KİŞİLİK ÜRETİM" data-en="COMPLETE SOLO PRODUCTION">BAŞTAN SONA TEK KİŞİLİK ÜRETİM</span>
+              </div>
+              <h3>Bereket Tarlası</h3>
+              <p data-tr="Tasarım, ekonomi, 3B modeller, arayüz, kodlama ve müziğine kadar tamamını tek başıma geliştirdiğim inkremental çiftlik oyunu. Oyuncu hasattan elde ettiği gelirle çiftliğini büyütür; ahşap oyuncakları andıran modeller ve sıcak renkler sahneye minyatür bir görünüm verir." data-en="An incremental farming game built entirely solo from start to finish — covering game design, economy, 3D modeling, UI, Unity programming and audio. Players grow their farm from harvest income in a warm wooden-toy diorama style.">Tasarım, ekonomi, 3B modeller, arayüz, kodlama ve müziğine kadar tamamını tek başıma geliştirdiğim inkremental çiftlik oyunu. Oyuncu hasattan elde ettiği gelirle çiftliğini büyütür; ahşap oyuncakları andıran modeller ve sıcak renkler sahneye minyatür bir görünüm verir.</p>
+              <div class="loop-bar">
+                <small data-tr="TEMEL DÖNGÜ" data-en="CORE LOOP">TEMEL DÖNGÜ</small>
+                <span data-tr="Ek → Sula → Hasat et → Sat → Geliştir → Devir" data-en="Plant → Water → Harvest → Sell → Upgrade → Prestige">Ek → Sula → Hasat et → Sat → Geliştir → Devir</span>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Unity URP</span>
+                <span class="tag">Blender</span>
+                <span class="tag">PC &amp; Mobil</span>
+              </div>
+              <div class="game-row-actions">
+                <button class="btn btn-primary" type="button" data-dossier="bereket-tarlasi" data-tr="Projeyi İncele ↗" data-en="Inspect Project ↗">Projeyi İncele ↗</button>
+                <a class="link-subtle" href="#audio" data-tr="8-Bit Müziğini Dinle ♪" data-en="Listen to 8-Bit Theme ♪">8-Bit Müziğini Dinle ♪</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: Kızma Arena -->
+          <article class="game-row reverse">
+            <div class="game-visual" data-dossier="kizma-arena" role="button" tabindex="0" aria-label="Kızma Arena proje dosyasını aç">
+              <img src="images/games/kizma-menu.jpg" alt="Kızma Arena — Ana menü ve İstanbul oyun tahtası" loading="lazy">
+              <span class="game-badge" data-tr="2026 · EKİP PROJESİ · 4 OYUNCU" data-en="2026 · TEAM PROJECT · 4 PLAYERS">2026 · EKİP PROJESİ · 4 OYUNCU</span>
+            </div>
+            <div class="game-info">
+              <div class="game-kicker">
+                <strong>02</strong>
+                <span data-tr="3D MODELLEME, TASARIM &amp; GELİŞTİRME" data-en="3D ART, GAME DESIGN &amp; DEVELOPMENT">3D MODELLEME, TASARIM &amp; GELİŞTİRME</span>
+              </div>
+              <h3>Kızma Arena</h3>
+              <p data-tr="İstanbul’un iki yakasını köprülerle birleştiren 4 oyunculu dijital masa oyunu. Projenin büyük bölümünü üstlendim: İstanbul’un simge yapıları ve şehir modellerini ürettim, oyun tahtasını, mini oyunları, arayüzü ve Unity oynanış sistemlerinin çoğunu geliştirdim." data-en="A 4-player digital tabletop party game connecting Istanbul's two sides with bridges. I led and built the majority of the project — modeling Istanbul's landmarks and buildings, designing the board and minigames, and building most of the UI and Unity gameplay systems.">İstanbul’un iki yakasını köprülerle birleştiren 4 oyunculu dijital masa oyunu. Projenin büyük bölümünü üstlendim: İstanbul’un simge yapıları ve şehir modellerini ürettim, oyun tahtasını, mini oyunları, arayüzü ve Unity oynanış sistemlerinin çoğunu geliştirdim.</p>
+              <div class="loop-bar">
+                <small data-tr="ÜRETİM SÜRECİ" data-en="PRODUCTION FLOW">ÜRETİM SÜRECİ</small>
+                <span data-tr="Simge yapılar → Oyun alanı → Mini oyunlar → Kodlama" data-en="Landmarks → Board Layout → Minigames → Programming">Simge yapılar → Oyun alanı → Mini oyunlar → Kodlama</span>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Unity 3D</span>
+                <span class="tag">Blender</span>
+                <span class="tag">Krita</span>
+                <span class="tag">PC &amp; Mobil</span>
+              </div>
+              <div class="game-row-actions">
+                <button class="btn btn-primary" type="button" data-dossier="kizma-arena" data-tr="Projeyi İncele ↗" data-en="Inspect Project ↗">Projeyi İncele ↗</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Sand Puzzle -->
+          <article class="game-row">
+            <div class="game-visual stage-contain" data-dossier="sandpuzzle" role="button" tabindex="0" aria-label="Sand Puzzle proje dosyasını aç">
+              <img src="images/games/sandpuzzle-cover.png" alt="Sand Puzzle — Mobil kum fiziği bulmaca oyunu" loading="lazy">
+              <span class="game-badge" data-tr="2026 · SOLO PROJE · MOBİL" data-en="2026 · SOLO PROJECT · MOBILE">2026 · SOLO PROJE · MOBİL</span>
+            </div>
+            <div class="game-info">
+              <div class="game-kicker">
+                <strong>03</strong>
+                <span data-tr="MOBİL ARAYÜZ &amp; BULMACA TASARIMI" data-en="MOBILE UI &amp; PUZZLE DESIGN">MOBİL ARAYÜZ &amp; BULMACA TASARIMI</span>
+              </div>
+              <h3>Sand Puzzle</h3>
+              <p data-tr="Oyuncu, renkli kumları aynı renkteki haznelere yönlendirir. Üst şeritteki bölüm hedefi, çerçeve rengi eşleştirme ve yardımcı araçlarla akıcı bir mobil bulmaca deneyimi sunar." data-en="Players guide colored sand into matching containers. Built with clear level goals, colorblind accessibility patterns, custom haptics and helper tools.">Oyuncu, renkli kumları aynı renkteki haznelere yönlendirir. Üst şeritteki bölüm hedefi, çerçeve rengi eşleştirme ve yardımcı araçlarla akıcı bir mobil bulmaca deneyimi sunar.</p>
+              <div class="loop-bar">
+                <small data-tr="ÖNE ÇIKANLAR" data-en="HIGHLIGHTS">ÖNE ÇIKANLAR</small>
+                <span data-tr="Bölüm Hedefi · Renk Eşleştirme · Renk Körü Modu · Haptik" data-en="Level Goals · Color Matching · Colorblind Mode · Haptics">Bölüm Hedefi · Renk Eşleştirme · Renk Körü Modu · Haptik</span>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Unity</span>
+                <span class="tag">C#</span>
+                <span class="tag">Android</span>
+              </div>
+              <div class="game-row-actions">
+                <button class="btn btn-primary" type="button" data-dossier="sandpuzzle" data-tr="Projeyi İncele ↗" data-en="Inspect Project ↗">Projeyi İncele ↗</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: Basaban -->
+          <article class="game-row reverse">
+            <div class="game-visual stage-contain" data-dossier="basaban" role="button" tabindex="0" aria-label="Basaban proje dosyasını aç">
+              <img src="images/basaban-logo.png" alt="Basaban — Yayınlanmış 3B bulmaca oyunu" loading="lazy">
+              <span class="game-badge live" data-tr="● YAYINDA · GOOGLE PLAY" data-en="● LIVE · GOOGLE PLAY">● YAYINDA · GOOGLE PLAY</span>
+            </div>
+            <div class="game-info">
+              <div class="game-kicker">
+                <strong>04</strong>
+                <span data-tr="YAYINLANMIŞ MOBİL OYUN" data-en="PUBLISHED MOBILE RELEASE">YAYINLANMIŞ MOBİL OYUN</span>
+              </div>
+              <h3>Basaban</h3>
+              <p data-tr="Ekibimle geliştirip Google Play’de yayınladığımız, renk eşleştirme ve kutu itme mekaniği üzerine kurulu 45+ bölümlü 3B bulmaca oyunu." data-en="A 3D Sokoban-style puzzle game with 45+ levels, color-matching box mechanics and crown customization, built with my team and published on Google Play.">Ekibimle geliştirip Google Play’de yayınladığımız, renk eşleştirme ve kutu itme mekaniği üzerine kurulu 45+ bölümlü 3B bulmaca oyunu.</p>
+              <div class="tag-row">
+                <span class="tag">Unity</span>
+                <span class="tag">Blender</span>
+                <span class="tag">Android</span>
+                <span class="tag" data-tr="45+ Bölüm" data-en="45+ Levels">45+ Bölüm</span>
+              </div>
+              <div class="game-row-actions">
+                <button class="btn btn-primary" type="button" data-dossier="basaban" data-tr="Projeyi İncele ↗" data-en="Inspect Project ↗">Projeyi İncele ↗</button>
+                <a class="link-subtle" href="https://play.google.com/store/apps/details?id=com.Order66Studios.Basaban" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Unreal Prototype Note -->
+        <div class="proto-note">
+          <div>
+            <h4>PotionSim <span style="color:var(--accent); font-size:0.78rem; font-weight:600; margin-left:8px;" data-tr="Unreal Engine · Prototip" data-en="Unreal Engine · Prototype">Unreal Engine · Prototip</span></h4>
+            <p data-tr="Birinci şahıs iksir simülasyonu prototipi; Blender’da modellenmiş Simya Masası / kazan propları ve Substance Designer ile prosedürel sıvı materyalleri." data-en="First-person alchemy simulation prototype in Unreal Engine featuring custom Blender alchemy props and procedural Substance Designer liquid materials.">Birinci şahıs iksir simülasyonu prototipi; Blender’da modellenmiş Simya Masası / kazan propları ve Substance Designer ile prosedürel sıvı materyalleri.</p>
+          </div>
+          <span class="tag">UE Blueprint · Substance</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / 3D ASSETS ==================== -->
+    <section id="models" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-tr="02 · 3D Varlıklar" data-en="02 · 3D Assets">02 · 3D Varlıklar</p>
+            <h2 class="section-title" data-tr="Modelleme, Doku &amp; Rig." data-en="Modeling, Texturing &amp; Rig.">Modelleme, Doku &amp; Rig.</h2>
+          </div>
+          <p class="section-desc" data-tr="Teneke Adam karakter rig süreci, Simya Masası, modüler mimari set ve oyun-hazır 3B çalışmalar." data-en="Teneke Adam character rig breakdown, Alchemy Table, modular architectural kit and game-ready 3D assets.">Teneke Adam karakter rig süreci, Simya Masası, modüler mimari set ve oyun-hazır 3B çalışmalar.</p>
+        </div>
+
+        <!-- Interactive 4-Stage Breakdown: Teneke Adam -->
+        <div class="breakdown-panel" aria-label="Teneke Adam 3B üretim süreci">
+          <div class="breakdown-stage">
+            <div class="breakdown-hud">
+              <span id="bd-hud-stage">01 // DOKULU RENDER</span>
+              <span>2024 · BLENDER</span>
+            </div>
+            <img id="bd-image" src="images/3d/badcanned-render.png" alt="Teneke Adam — Dokulu 3B Render">
+          </div>
+          <div class="breakdown-info">
+            <div>
+              <p class="eyebrow" data-tr="Karakter Tasarımı &amp; Rig" data-en="Character Design &amp; Rig">Karakter Tasarımı &amp; Rig</p>
+              <h3 data-tr="Teneke Adam" data-en="Tin Can Character">Teneke Adam</h3>
+              <p id="bd-desc" data-tr="Paslı bir konserve kutusundan esinlenen stilize karakter. Kapak, kol ve bacak kontrolleriyle animasyona hazır rig yapısı." data-en="A stylized character inspired by a rusted tin can, rigged with lid, arm and leg controllers ready for animation.">Paslı bir konserve kutusundan esinlenen stilize karakter. Kapak, kol ve bacak kontrolleriyle animasyona hazır rig yapısı.</p>
+            </div>
+
+            <div class="stage-tabs" role="group" aria-label="Teneke Adam aşamaları">
+              <button class="stage-btn" type="button" data-stage="render" aria-pressed="true">01 / <span data-tr="Dokulu Render" data-en="Textured">Dokulu Render</span></button>
+              <button class="stage-btn" type="button" data-stage="wireframe" aria-pressed="false">02 / <span data-tr="Tel Kafes" data-en="Wireframe">Tel Kafes</span></button>
+              <button class="stage-btn" type="button" data-stage="rig" aria-pressed="false">03 / <span data-tr="Rig &amp; Kemik" data-en="Armature Rig">Rig &amp; Kemik</span></button>
+              <button class="stage-btn" type="button" data-stage="pose" aria-pressed="false">04 / <span data-tr="Animasyon Pozu" data-en="Anim Pose">Animasyon Pozu</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar">
+          <div class="filter-group" role="group" aria-label="3D kategori filtreleri">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-tr="Tümü" data-en="All">Tümü</button>
+            <button class="filter-btn" type="button" data-filter="environment" aria-pressed="false" data-tr="Sahne &amp; Mimari" data-en="Environments">Sahne &amp; Mimari</button>
+            <button class="filter-btn" type="button" data-filter="props" aria-pressed="false" data-tr="Silah &amp; Nesne" data-en="Props">Silah &amp; Nesne</button>
+            <button class="filter-btn" type="button" data-filter="characters" aria-pressed="false" data-tr="Karakter" data-en="Characters">Karakter</button>
+          </div>
+          <span class="filter-count" id="result-count" aria-live="polite">15 / 15</span>
+        </div>
+
+        <!-- Clean, Duplicate-Free, Accurately Named 3D Grid -->
+        <div class="archive-grid" id="model-grid">
+          <article class="archive-card" data-category="environment">
+            <button class="thumb-btn" type="button" data-lb-src="images/3d/simya-masasi.jpg" data-lb-group="models">
+              <img src="images/3d/simya-masasi.jpg" alt="Simya Masası — 3B sahne kompozisyonu" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Simya Masası" data-en="Alchemy Table">Simya Masası</h3>
+                <span class="archive-year">2025</span>
+              </div>
+              <p class="archive-note" data-tr="Mor örtü, havan ve iksir şişeleriyle sahne kompozisyonu · Blender" data-en="Scene composition with mortar, cloth and potion bottles · Blender">Mor örtü, havan ve iksir şişeleriyle sahne kompozisyonu · Blender</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="environment">
+            <button class="thumb-btn" type="button" data-lb-src="images/3d/moduler-mimari-set.jpg" data-lb-group="models">
+              <img src="images/3d/moduler-mimari-set.jpg" alt="Modüler Mimari Set — geçit, taban, kemer ve sütun parçaları" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Modüler Mimari Set" data-en="Modular Architectural Kit">Modüler Mimari Set</h3>
+                <span class="archive-year">2025</span>
+              </div>
+              <p class="archive-note" data-tr="Tamamlanmış geçit ve taban, kemer, sütun modülleri · Blender" data-en="Completed gateway alongside modular floor, arch and pillar pieces · Blender">Tamamlanmış geçit ve taban, kemer, sütun modülleri · Blender</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="environment">
+            <button class="thumb-btn" type="button" data-lb-src="images/3d/istanbul-landmarks.jpg" data-lb-group="models">
+              <img src="images/3d/istanbul-landmarks.jpg" alt="İstanbul Simge Yapıları — Ayasofya, Kız Kulesi ve Galata Kulesi 3B modelleri" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="İstanbul Simge Yapıları" data-en="Istanbul Landmarks">İstanbul Simge Yapıları</h3>
+                <span class="archive-year">2026</span>
+              </div>
+              <p class="archive-note" data-tr="Kızma Arena için Ayasofya, Kız Kulesi ve Galata Kulesi · Blender" data-en="Hagia Sophia, Maiden's Tower and Galata Tower for Kızma Arena · Blender">Kızma Arena için Ayasofya, Kız Kulesi ve Galata Kulesi · Blender</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model1.png" data-lb-group="models">
+              <img src="images/Model1.png" alt="Çift Ağızlı Balta — 3B model" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Balta" data-en="Battle Axe">Balta</h3>
+                <span class="archive-year">2024</span>
+              </div>
+              <p class="archive-note" data-tr="Çift ağızlı balta ve mor kristal detayları · Modelleme ve doku" data-en="Double-bladed battle axe with purple crystal details">Çift ağızlı balta ve mor kristal detayları · Modelleme ve doku</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model11.png" data-lb-group="models">
+              <img src="images/Model11.png" alt="Metalik Veri Çipleri — altın, bakır ve gümüş malzeme çalışması" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Metalik Veri Çipleri" data-en="Metallic Data Chips">Metalik Veri Çipleri</h3>
+                <span class="archive-year">2025</span>
+              </div>
+              <p class="archive-note" data-tr="Altın, bakır ve gümüş yüzeylerde ışık yansıması · Hayran çalışması" data-en="Gold, copper and silver surface reflectance study · Fan art">Altın, bakır ve gümüş yüzeylerde ışık yansıması · Hayran çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="environment">
+            <button class="thumb-btn" type="button" data-lb-src="images/games/kizma-models.png" data-lb-group="models">
+              <img src="images/games/kizma-models.png" alt="İstanbul Evleri — Stilize mimari set" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="İstanbul Evleri Seti" data-en="Istanbul Housing Kit">İstanbul Evleri Seti</h3>
+                <span class="archive-year">2026</span>
+              </div>
+              <p class="archive-note" data-tr="Kızma Arena oyun tahtası için stilize bina seti" data-en="Stylized city buildings created for Kızma Arena">Kızma Arena oyun tahtası için stilize bina seti</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="characters">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model13.png" data-lb-group="models">
+              <img src="images/Model13.png" alt="Chibi Sett — 3B karakter hayran çalışması" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3>Chibi Sett</h3>
+                <span class="archive-year">3D</span>
+              </div>
+              <p class="archive-note" data-tr="Hayran çalışması · Karakter hakları ilgili sahiplerine aittir." data-en="Fan art · Character rights belong to their respective owners.">Hayran çalışması · Karakter hakları ilgili sahiplerine aittir.</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model12.png" data-lb-group="models">
+              <img src="images/Model12.png" alt="Havan ve Tokmak — 3B prop" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Havan ve Tokmak" data-en="Mortar &amp; Pestle">Havan ve Tokmak</h3>
+                <span class="archive-year">2025</span>
+              </div>
+              <p class="archive-note" data-tr="Simya Masası ve PotionSim için 3B nesne çalışması" data-en="3D prop study for the Alchemy Table and PotionSim">Simya Masası ve PotionSim için 3B nesne çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model15.png" data-lb-group="models">
+              <img src="images/Model15.png" alt="Simya Kazanı — 3B prop" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Simya Kazanı" data-en="Alchemy Cauldron">Simya Kazanı</h3>
+                <span class="archive-year">2025</span>
+              </div>
+              <p class="archive-note" data-tr="Döküm demir yüzey dokusu ve form çalışması" data-en="Cast-iron surface and form study">Döküm demir yüzey dokusu ve form çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model3.png" data-lb-group="models">
+              <img src="images/Model3.png" alt="Çekiç — 3B prop" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Çekiç" data-en="Stylized Hammer">Çekiç</h3>
+                <span class="archive-year">3D</span>
+              </div>
+              <p class="archive-note" data-tr="Kişisel 3B nesne modelleme çalışması" data-en="Personal 3D prop modeling study">Kişisel 3B nesne modelleme çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model4.png" data-lb-group="models">
+              <img src="images/Model4.png" alt="Shuriken — 3B silah" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3>Shuriken</h3>
+                <span class="archive-year">3D</span>
+              </div>
+              <p class="archive-note" data-tr="Metalik 3B silah çalışması" data-en="Metallic 3D weapon study">Metalik 3B silah çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model2.png" data-lb-group="models">
+              <img src="images/Model2.png" alt="Siyah Fötr Şapka — 3B aksesuar" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Siyah Fötr Şapka" data-en="Black Fedora">Siyah Fötr Şapka</h3>
+                <span class="archive-year">3D</span>
+              </div>
+              <p class="archive-note" data-tr="Kişisel 3B aksesuar modelleme çalışması" data-en="Personal 3D accessory study">Kişisel 3B aksesuar modelleme çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model7.png" data-lb-group="models">
+              <img src="images/Model7.png" alt="Beyaz Fötr Şapka — 3B aksesuar" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Beyaz Fötr Şapka" data-en="White Fedora">Beyaz Fötr Şapka</h3>
+                <span class="archive-year">3D</span>
+              </div>
+              <p class="archive-note" data-tr="Kişisel 3B aksesuar modelleme çalışması" data-en="Personal 3D accessory study">Kişisel 3B aksesuar modelleme çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model8.png" data-lb-group="models">
+              <img src="images/Model8.png" alt="Kırmızı Bere — 3B aksesuar" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Kırmızı Bere" data-en="Red Beret">Kırmızı Bere</h3>
+                <span class="archive-year">3D</span>
+              </div>
+              <p class="archive-note" data-tr="Kişisel 3B aksesuar modelleme çalışması" data-en="Personal 3D accessory study">Kişisel 3B aksesuar modelleme çalışması</p>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="props">
+            <button class="thumb-btn" type="button" data-lb-src="images/Model9.png" data-lb-group="models">
+              <img src="images/Model9.png" alt="Kep Şapka — 3B aksesuar" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Kep Şapka" data-en="Baseball Cap">Kep Şapka</h3>
+                <span class="archive-year">3D</span>
+              </div>
+              <p class="archive-note" data-tr="Kişisel 3B aksesuar modelleme çalışması" data-en="Personal 3D accessory study">Kişisel 3B aksesuar modelleme çalışması</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="center-action">
+          <button class="btn btn-ghost" id="show-more" type="button">
+            <span data-tr="Tüm 3D Varlıkları Göster (15) +" data-en="View All 3D Assets (15) +">Tüm 3D Varlıkları Göster (15) +</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / 2D ART ==================== -->
+    <section id="art2d" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-tr="03 · 2D Çizimler" data-en="03 · 2D Art">03 · 2D Çizimler</p>
+            <h2 class="section-title" data-tr="Form, Renk &amp; Karakter." data-en="Form, Color &amp; Character.">Form, Renk &amp; Karakter.</h2>
+          </div>
+          <p class="section-desc" data-tr="Krita ile üretilmiş karakter tasarımı, çevre illüstrasyonları ve materyal araştırmaları." data-en="Character design, environment illustrations and material studies painted in Krita.">Krita ile üretilmiş karakter tasarımı, çevre illüstrasyonları ve materyal araştırmaları.</p>
+        </div>
+
+        <div class="art-grid">
+          <!-- Featured Character Design -->
+          <article class="art-card art-featured">
+            <button class="thumb-btn" type="button" data-lb-src="images/2d/shin-character.png" data-lb-group="art2d">
+              <img src="images/2d/shin-character.png" alt="Kapüşonlu Savaşçı — Karakter tasarım sayfası" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="art-feature-body">
+              <p class="eyebrow" style="margin-bottom:0" data-tr="2026 · Krita · Karakter Tasarımı" data-en="2026 · Krita · Character Design">2026 · Krita · Karakter Tasarımı</p>
+              <h3 data-tr="Kapüşonlu Savaşçı" data-en="Hooded Warrior">Kapüşonlu Savaşçı</h3>
+              <p data-tr="Tek omuzdan aşağı uzanan pelerin, karaktere asimetrik bir silüet veriyor. Köşeli zırh plakaları, pelerinin uzun ve yumuşak kıvrımlarıyla karşıtlık oluşturuyor." data-en="An asymmetrical cloak draped across one shoulder defines the silhouette, contrasting sharp armor plates against soft flowing cloth.">Tek omuzdan aşağı uzanan pelerin, karaktere asimetrik bir silüet veriyor. Köşeli zırh plakaları, pelerinin uzun ve yumuşak kıvrımlarıyla karşıtlık oluşturuyor.</p>
+              <p class="archive-note" data-tr="Koyu kapüşon, açık renk saçları ve yeşil gözleri öne çıkarıyor." data-en="The dark hood frames the pale hair and emerald eyes.">Koyu kapüşon, açık renk saçları ve yeşil gözleri öne çıkarıyor.</p>
+              <div class="palette-swatches" aria-label="Karakter renk paleti">
+                <span style="background:#483D37"></span>
+                <span style="background:#665650"></span>
+                <span style="background:#81726C"></span>
+                <span style="background:#CFBFAC"></span>
+                <span style="background:#BF9782"></span>
+                <span style="background:#6E9B7D"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="art-card">
+            <button class="thumb-btn" type="button" data-lb-src="images/2d/maidens-tower.png" data-lb-group="art2d">
+              <img src="images/2d/maidens-tower.png" alt="Kız Kulesi — 2D çevre konsepti" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Kız Kulesi" data-en="Maiden's Tower">Kız Kulesi</h3>
+                <span class="archive-year">2026</span>
+              </div>
+              <p class="archive-note" data-tr="Çizimden oyuna: Krita → Blender → Kızma Arena" data-en="Concept to game: Krita → Blender → Kızma Arena">Çizimden oyuna: Krita → Blender → Kızma Arena</p>
+            </div>
+          </article>
+
+          <article class="art-card">
+            <button class="thumb-btn" type="button" data-lb-src="images/2d/farm-environment.png" data-lb-group="art2d">
+              <img src="images/2d/farm-environment.png" alt="Çiftlik Vadisi — Bereket Tarlası 2D mekân konsepti" loading="lazy">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Çiftlik Vadisi" data-en="Farm Valley Concept">Çiftlik Vadisi</h3>
+                <span class="archive-year">2026</span>
+              </div>
+              <p class="archive-note" data-tr="Bereket Tarlası için stilize 2B mekân ve renk atmosferi · Krita" data-en="Stylized 2D environment and color atmosphere for Bereket Tarlası · Krita">Bereket Tarlası için stilize 2B mekân ve renk atmosferi · Krita</p>
+            </div>
+          </article>
+
+          <article class="art-card" style="grid-column: span 2;">
+            <button class="thumb-btn" type="button" data-lb-src="images/2d/crystal-study.png" data-lb-group="art2d" style="aspect-ratio: 21 / 9; background:#2f3136;">
+              <img src="images/2d/crystal-study.png" alt="Kristal — 2D nesne ve ışık etüdü" loading="lazy" style="object-fit:contain; padding:12px;">
+              <span class="thumb-expand" aria-hidden="true">↗</span>
+            </button>
+            <div class="archive-meta">
+              <div class="archive-head">
+                <h3 data-tr="Kristal" data-en="Crystal Study">Kristal</h3>
+                <span class="archive-year">2026</span>
+              </div>
+              <p class="archive-note" data-tr="Pembe ve beyaz yüzeyler, kristalin keskin hatlarını koyu fonda belirginleştiriyor · Krita" data-en="Pink and white facets accentuate the sharp crystal edges against a dark backdrop · Krita">Pembe ve beyaz yüzeyler, kristalin keskin hatlarını koyu fonda belirginleştiriyor · Krita</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 / AUDIO ==================== -->
+    <section id="audio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-tr="04 · Ses &amp; Müzik" data-en="04 · Audio &amp; Music">04 · Ses &amp; Müzik</p>
+            <h2 class="section-title" data-tr="Oyun Müziği Denemeleri." data-en="Game Audio Sketches.">Oyun Müziği Denemeleri.</h2>
+          </div>
+          <p class="section-desc" data-tr="Oyun atmosferini desteklemek için ürettiğim kısa müzik eskizleri. Başlangıçta sessizdir." data-en="Short musical sketches created for game atmosphere. Muted by default.">Oyun atmosferini desteklemek için ürettiğim kısa müzik eskizleri. Başlangıçta sessizdir.</p>
+        </div>
+
+        <div class="audio-single">
+          <article class="audio-card" data-audio-card>
+            <div class="audio-top">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px">CHIPTUNE · 44.1 kHz</p>
+                <h3 data-tr="Bereket Tarlası — 8-Bit Tema Önizleme" data-en="Bereket Tarlası — 8-Bit Theme Preview">Bereket Tarlası — 8-Bit Tema Önizleme</h3>
+                <p data-tr="Çiftlik oyunu için hazırlanmış 18 saniyelik temiz 8-bit melodi önizlemesi." data-en="Clean 18-second 8-bit melody preview composed for the farming game.">Çiftlik oyunu için hazırlanmış 18 saniyelik temiz 8-bit melodi önizlemesi.</p>
+              </div>
+              <div class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="audio-controls">
+              <button class="play-btn" type="button" aria-label="Oynat / Duraklat">▶</button>
+              <div class="audio-track">
+                <input class="audio-seek" type="range" min="0" max="100" value="0" aria-label="Ses konumu">
+                <div class="audio-times">
+                  <span class="time-cur">0:00</span>
+                  <span class="time-dur">0:18</span>
+                </div>
+              </div>
+            </div>
+            <audio preload="metadata" src="audio/bereket-8bit-preview.wav"></audio>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / ABOUT & CONTACT ==================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-tr="05 · Hakkında &amp; İletişim" data-en="05 · About &amp; Contact">05 · Hakkında &amp; İletişim</p>
+            <h2 class="section-title" data-tr="Birlikte Üretelim." data-en="Let's Build Together.">Birlikte Üretelim.</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="lead" data-tr="Ensar Karayay — Dijital Oyun Tasarımı öğrencisi." data-en="Ensar Karayay — Digital Game Design student.">Ensar Karayay — Dijital Oyun Tasarımı öğrencisi.</p>
+            <p data-tr="Unity ve Unreal Engine ile oyun mekanikleri geliştiriyorum. Bir oyunun yalnızca kodunu değil; ekonomisini, 3B modellerini, 2B konsept çizimlerini ve ses atmosferini tek bir vizyon altında birleştirmeyi önemsiyorum." data-en="I build game mechanics in Unity and Unreal Engine, bringing together economy design, 3D modeling, 2D concept art and audio atmosphere under a unified vision.">Unity ve Unreal Engine ile oyun mekanikleri geliştiriyorum. Bir oyunun yalnızca kodunu değil; ekonomisini, 3B modellerini, 2B konsept çizimlerini ve ses atmosferini tek bir vizyon altında birleştirmeyi önemsiyorum.</p>
+            <p data-tr="Staj, ekip projeleri ve yeni oyun fikirleri için doğrudan ulaşabilirsin." data-en="Feel free to reach out for internships, collaborations or new game projects.">Staj, ekip projeleri ve yeni oyun fikirleri için doğrudan ulaşabilirsin.</p>
+          </div>
+
+          <div class="contact-panel" id="contact">
+            <h3 data-tr="İletişim" data-en="Contact">İletişim</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span data-tr="E-POSTA" data-en="EMAIL">E-POSTA</span>
+                <a href="mailto:ensarkarayay0758@gmail.com">ensarkarayay0758@gmail.com</a>
+              </div>
+              <div class="contact-item">
+                <span>LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/ensar-karayay-73a8a62a5/" target="_blank" rel="noopener noreferrer">ensar-karayay ↗</a>
+              </div>
+              <div class="contact-item">
+                <span>GITHUB</span>
+                <a href="https://github.com/DarkB0w" target="_blank" rel="noopener noreferrer">github.com/DarkB0w ↗</a>
+              </div>
+              <div class="contact-item">
+                <span>INSTAGRAM</span>
+                <a href="https://www.instagram.com/ensarkryy_/" target="_blank" rel="noopener noreferrer">@ensarkryy_ ↗</a>
+              </div>
+            </div>
+            <div class="contact-actions">
+              <button class="btn btn-primary" id="copy-email" type="button" data-tr="E-postayı Kopyala" data-en="Copy Email">E-postayı Kopyala</button>
+              <a class="btn btn-ghost" href="mailto:ensarkarayay0758@gmail.com" data-tr="Mail Gönder ↗" data-en="Send Email ↗">Mail Gönder ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="#top">
+        <img src="images/logo.png" alt="" width="24" height="24">
+        <span>ENSAR KARAYAY</span>
+      </a>
+      <span>© 2023 — 2026</span>
+      <a href="#top" data-tr="Başa Dön ↑" data-en="Back to Top ↑">Başa Dön ↑</a>
+    </div>
+  </footer>
+
+  <!-- ==================== GAME DOSSIER MODAL ==================== -->
+  <dialog id="dossier-modal" aria-labelledby="dossier-title">
+    <div class="modal-bar">
+      <span id="dossier-code" data-tr="PROJE DOSYASI" data-en="PROJECT DOSSIER">PROJE DOSYASI</span>
+      <button class="modal-close" type="button" data-close-dialog aria-label="Kapat / Close">×</button>
+    </div>
+    <div class="dossier-body">
+      <div class="dossier-header">
+        <h2 id="dossier-title"></h2>
+        <p id="dossier-subtitle"></p>
+      </div>
+      <div class="dossier-facts" id="dossier-facts"></div>
+      <div class="dossier-gallery" id="dossier-gallery"></div>
+      <ul class="dossier-bullets" id="dossier-bullets"></ul>
+      <div class="dossier-footer" id="dossier-footer"></div>
+    </div>
+  </dialog>
+
+  <!-- ==================== UNIVERSAL LIGHTBOX ==================== -->
+  <dialog id="lightbox" aria-labelledby="lb-title">
+    <div class="modal-bar">
+      <span id="lb-code" data-tr="GÖRSEL İNCELEME" data-en="IMAGE VIEWER">GÖRSEL İNCELEME</span>
+      <button class="modal-close" type="button" data-close-dialog aria-label="Kapat / Close">×</button>
+    </div>
+    <div class="lightbox-stage">
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Önceki / Previous">‹</button>
+      <img id="lb-image" alt="">
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Sonraki / Next">›</button>
+    </div>
+    <div class="lightbox-caption">
+      <h3 id="lb-title"></h3>
+      <p id="lb-desc"></p>
+    </div>
+  </dialog>
+
+  <div id="notice" role="status" aria-live="polite"></div>
 </body>
-
 </html>
